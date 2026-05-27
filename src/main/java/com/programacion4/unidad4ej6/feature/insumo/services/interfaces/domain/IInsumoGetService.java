@@ -5,4 +5,5 @@ import com.programacion4.unidad4ej6.feature.insumo.models.Insumo;
 
 public interface IInsumoGetService {
     List<Insumo> getAll();
+    Insumo getById(Long id);
 }

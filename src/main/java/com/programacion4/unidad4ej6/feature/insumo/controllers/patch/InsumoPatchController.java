@@ -1,6 +1,7 @@
 package com.programacion4.unidad4ej6.feature.insumo.controllers.patch;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -21,6 +22,7 @@ public class InsumoPatchController {
     }
 
     @PatchMapping("{id}/precio")
+    @CacheEvict(value = "insumos", allEntries = true)
     public ResponseEntity<BaseResponse<InsumoResponseDTO>> updatePrecio(
             @PathVariable Long id,
             @Valid @RequestBody PrecioUpdateDTO dto) {

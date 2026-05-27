@@ -2,6 +2,7 @@ package com.programacion4.unidad4ej6.feature.insumo.controllers.post;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -22,6 +23,7 @@ public class InsumoController {
     }
 
     @PostMapping
+    @CacheEvict(value = "insumos", allEntries = true)
     public ResponseEntity<BaseResponse<InsumoResponseDTO>> create(
             @Valid @RequestBody InsumoCreateDTO dto) {
 

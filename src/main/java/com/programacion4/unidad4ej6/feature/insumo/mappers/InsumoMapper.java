@@ -14,7 +14,7 @@ public class InsumoMapper {
         Insumo insumo = new Insumo();
         insumo.setNombre(dto.getNombre());
         insumo.setCodigoInterno(dto.getCodigoInterno());
-        insumo.setStockActual(0.0); // inicial
+        insumo.setStockActual(dto.getStockActual());
         insumo.setActivo(true);
         return insumo;
     }

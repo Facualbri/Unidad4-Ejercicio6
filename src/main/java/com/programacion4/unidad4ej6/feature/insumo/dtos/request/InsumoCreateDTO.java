@@ -20,4 +20,8 @@ public class InsumoCreateDTO {
     @NotNull(message = "El precio es obligatorio")
     @DecimalMin(value = "0.0", inclusive = false, message = "El precio debe ser mayor a 0")
     private Double precioInicial;
+
+    @NotNull(message = "El stock es obligatorio")
+    @DecimalMin(value = "0.0", inclusive = true, message = "El stock no puede ser negativo")
+    private Double stockActual;
 }
